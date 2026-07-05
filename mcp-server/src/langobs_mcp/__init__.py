@@ -1,0 +1,1 @@
+# LangObs MCP server package

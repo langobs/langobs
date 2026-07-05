@@ -1,0 +1,71 @@
+[project]
+name = "langobs-server"
+version = "0.2.0"
+description = "LangObs observability server for AI agents"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "LangObs Contributors" }]
+keywords = ["ai", "agents", "observability", "tracing", "llm", "server", "fastapi"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Framework :: FastAPI",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.30.0",
+    "websockets>=12.0",
+    "sqlalchemy[asyncio]>=2.0.35",
+    "aiosqlite>=0.20.0",
+    "alembic>=1.13.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.5.0",
+    "sentence-transformers>=3.1.0",
+    "numpy>=1.26.0",
+    "python-ulid>=2.7.0",
+    "httpx>=0.27.0",
+    "aiohttp>=3.9.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/langobs/langobs"
+Repository = "https://github.com/langobs/langobs"
+"Bug Tracker" = "https://github.com/langobs/langobs/issues"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.23.0",
+    "httpx>=0.27.0",
+    "httpx-ws>=0.6.0",
+]
+
+[project.scripts]
+langobs-server = "langobs_server.main:run"
+langobs = "langobs_server.main:start"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["langobs_server"]
+# Bundle the compiled dashboard SPA (produced by `make build-dashboard`,
+# which copies dashboard/dist -> langobs_server/static) into the wheel.
+# langobs_server/static is gitignored (it's a build artifact), and
+# hatchling's default VCS-based file selection excludes gitignored paths
+# even when they live inside an included package. Declaring it here as an
+# "artifact" tells hatchling to include it despite .gitignore.
+# IMPORTANT: run `make build-dashboard` (or `make build-server`) before
+# building this wheel — see PUBLISH_GUIDE.md.
+artifacts = ["langobs_server/static/**"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

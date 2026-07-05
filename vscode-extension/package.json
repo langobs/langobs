@@ -1,0 +1,80 @@
+{
+  "name": "langobs",
+  "displayName": "LangObs",
+  "description": "Real-time AI agent observability in VS Code",
+  "version": "0.2.0",
+  "publisher": "langobs",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other", "Debuggers"],
+  "keywords": ["ai", "agents", "observability", "llm", "tracing"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "langobs.showLastTrace",
+        "title": "LangObs: Show Last Trace"
+      },
+      {
+        "command": "langobs.openDashboard",
+        "title": "LangObs: Open Dashboard"
+      },
+      {
+        "command": "langobs.toggleCostAnnotations",
+        "title": "LangObs: Toggle Cost Annotations"
+      },
+      {
+        "command": "langobs.connect",
+        "title": "LangObs: Connect to Server"
+      }
+    ],
+    "configuration": {
+      "title": "LangObs",
+      "properties": {
+        "langobs.serverUrl": {
+          "type": "string",
+          "default": "http://localhost:8766",
+          "description": "LangObs server URL"
+        },
+        "langobs.showCostAnnotations": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline cost/latency annotations on @trace decorated functions"
+        },
+        "langobs.autoConnect": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically connect to server on startup"
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "langobs-sidebar",
+          "title": "LangObs",
+          "icon": "$(pulse)"
+        }
+      ]
+    },
+    "views": {
+      "langobs-sidebar": [
+        {
+          "type": "webview",
+          "id": "langobs.tracePanel",
+          "name": "Traces"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  }
+}
